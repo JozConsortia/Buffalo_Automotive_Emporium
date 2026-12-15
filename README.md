@@ -17,12 +17,16 @@ Each page stands alone. There is no single long scrolling page, and you move bet
 | **Home** | `index.html` | A single full-screen welcome with the "BUFFALO" wordmark and the **Browse parts** and **Request a part** buttons. This page does not scroll. |
 | **Parts** | `parts.html` | 12 part categories, each with a photo. Clicking a card opens a larger view. Below them are the car makes supplied and a contact banner. |
 | **Our story** | `story.html` | The company background (established 2016) and what *Power. Performance. Trust.* means. |
-| **Contact** | `contact.html` | The business address, a Google map and the steps for ordering a part. |
+| **Contact** | `contact.html` | WhatsApp, call, email and directions buttons, a **Request a part** form that sends a ready-written WhatsApp message or email, and the address with a Google map. |
 
 ## Features
 
 - **Separate pages** that share the same menu and footer, so navigation stays the same everywhere.
 - **Larger view for part cards**: click or tap a card, or press Enter, to see the photo and text bigger. To close it, use the ✕ button, click the dark background or press Esc.
+- **Part search** on the Parts page: filters the categories as you type, and understands plurals and common alternative words.
+- **Floating "Contact us" button** on Parts and Our story, with quick links to WhatsApp, call, the request form and directions.
+- **Sticky menu**: on inner pages a compact menu bar stays at the top once you scroll past the banner.
+- **Smooth page transitions** in browsers that support them.
 - **Responsive layout**: on phones the menu collapses into a **Menu** button and the grids become a single column.
 - **Brand colours** taken from the logo: red for actions and highlights, and blue and navy for structure.
 - **Accessibility**: the HTML uses meaningful elements, every image has alt text, keyboard focus is clearly visible and `prefers-reduced-motion` is respected.
@@ -74,7 +78,8 @@ Then open **http://localhost:5173/**. The page reloads by itself when you save a
 ├── contact.html        Contact and map
 ├── style.css           All styles
 ├── src/
-│   └── main.ts         Mobile menu, scroll effects, larger part view
+│   ├── main.ts         Mobile menu, scroll effects, larger part view, contact buttons, request form
+│   └── contact.ts      WhatsApp, cell and email settings
 ├── assets/
 │   ├── logo.webp       Company logo
 │   ├── road.webp       Hero background
@@ -88,6 +93,20 @@ Then open **http://localhost:5173/**. The page reloads by itself when you save a
 ```
 
 ## Making changes
+
+### Contact details (WhatsApp, cell, email)
+
+All contact details live in one file, `src/contact.ts`:
+
+```ts
+export const CONTACT = {
+  whatsapp: '082 123 4567',
+  cell: '082 123 4567',
+  email: 'sales@example.co.za',
+}
+```
+
+Write numbers the way you would dial them locally. The site converts them to the international format (+27) for WhatsApp and call links. Once a value is filled in, its buttons on the Contact page work, and the **Request a part** form can send messages to it. A value left empty (`''`) shows as "coming soon".
 
 ### Edit text
 

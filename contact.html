@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Contact · Buffalo Automotive Emporium</title>
   <meta name="description" content="Contact Buffalo Automotive Emporium, 8148 Dubula Drive, Sharpeville, Vereeniging, Gauteng. Motor spares and service kits for all cars.">
+  <meta name="theme-color" content="#0f2a4a">
   <link rel="icon" href="assets/logo.webp">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="./src/main.ts"></script>
@@ -15,28 +16,67 @@
     <nav>
       <a class="brand" href="index.html"><img src="assets/logo.webp" alt="Buffalo logo"><span>BUFFALO<small>AUTOMOTIVE EMPORIUM</small></span></a>
       <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
-      <div id="links"><a href="index.html">Home</a><a href="parts.html">Parts</a><a href="story.html">Our story</a><a href="contact.html" aria-current="page">Contact</a><a class="nav-cta" href="contact.html">Request a part</a></div>
+      <div id="links"><a href="index.html">Home</a><a href="parts.html">Parts</a><a href="story.html">Our story</a><a href="contact.html" aria-current="page">Contact</a><a class="nav-cta" href="contact.html#request">Request a part</a></div>
     </nav>
-    <div class="page-title"><p class="eyebrow">FIND US</p><h1>Let's connect.</h1></div>
+    <div class="page-title"><p class="eyebrow">GET IN TOUCH</p><h1>Let's connect.</h1><div class="quick-actions"><a class="chip chip-wa" data-link="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a><a class="chip" data-link="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call us</a><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;destination=8148%20Dubula%20Drive%2C%20Sharpeville%2C%20Vereeniging%2C%20Gauteng%2C%201928%2C%20South%20Africa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Directions</a></div></div>
   </header>
   <main>
-    <section id="contact" class="contact reveal">
-      <div>
+    <section class="reach">
+      <div class="section-head">
+        <div><p class="eyebrow">TALK TO US</p><h2>Your way,<br><em>any way.</em></h2></div>
+        <p class="section-note">Message us on WhatsApp, give us a call or send an email. Tell us your vehicle and the part you need, and we will help.</p>
+      </div>
+      <div class="reach-grid">
+        <article class="reach-card reach-wa"><div class="reach-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></div><h3>WhatsApp</h3><p class="reach-value" data-value="whatsapp">Number coming soon</p><a class="reach-btn" data-link="whatsapp">Chat on WhatsApp <span>→</span></a></article>
+        <article class="reach-card reach-call"><div class="reach-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></div><h3>Cell</h3><p class="reach-value" data-value="cell">Number coming soon</p><a class="reach-btn" data-link="cell">Call us <span>→</span></a></article>
+        <article class="reach-card reach-mail"><div class="reach-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></div><h3>Email</h3><p class="reach-value" data-value="email">Email coming soon</p><a class="reach-btn" data-link="email">Send an email <span>→</span></a></article>
+      </div>
+    </section>
+    <section class="request" id="request">
+      <div class="request-intro">
+        <p class="eyebrow">REQUEST A PART</p>
+        <h2>The right part,<br><em>first time.</em></h2>
+        <ol class="mini-steps">
+          <li><strong>Tell us your vehicle</strong><span>Make, model, year and engine. The VIN on your licence disc helps us match parts exactly.</span></li>
+          <li><strong>Tell us the part</strong><span>Describe what you need, or bring the old part with you so we can compare.</span></li>
+          <li><strong>Get back on the road</strong><span>We help you find the right part for your vehicle.</span></li>
+        </ol>
+      </div>
+      <form class="request-form">
+        <div class="field-row">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Vehicle make &amp; model<input name="vehicle" placeholder="e.g. Toyota Corolla" required></label>
+        </div>
+        <div class="field-row">
+          <label>Year<input name="year" inputmode="numeric" placeholder="e.g. 2015"></label>
+          <label><span>Engine size or VIN <small>(optional)</small></span><input name="engine" placeholder="e.g. 1.6 or VIN"></label>
+        </div>
+        <label>Part you need<textarea name="part" rows="4" placeholder="e.g. Front brake pads and discs" required></textarea></label>
+        <div class="form-actions">
+          <button class="btn btn-wa" type="submit" value="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Send on WhatsApp</button>
+          <button class="btn outline" type="submit" value="email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Send by email</button>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="contact" class="visit reveal">
+      <div class="visit-card">
         <p class="eyebrow">ADDRESS</p>
         <h2>Visit us.</h2>
-        <p>Buffalo Automotive Emporium<br>8148 Dubula Drive<br>Sharpeville, Vereeniging<br>Gauteng, 1928, South Africa</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=8148%20Dubula%20Drive%2C%20Sharpeville%2C%20Vereeniging%2C%20Gauteng%2C%201928%2C%20South%20Africa" target="_blank" rel="noopener">View address in Google Maps ↗</a>
+        <div class="visit-address">
+          <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          <p><strong>Buffalo Automotive Emporium</strong><br>8148 Dubula Drive<br>Sharpeville, Vereeniging<br>Gauteng, 1928, South Africa</p>
+        </div>
+        <div class="visit-actions">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=8148%20Dubula%20Drive%2C%20Sharpeville%2C%20Vereeniging%2C%20Gauteng%2C%201928%2C%20South%20Africa" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn outline" href="https://www.google.com/maps/search/?api=1&amp;query=8148%20Dubula%20Drive%2C%20Sharpeville%2C%20Vereeniging%2C%20Gauteng%2C%201928%2C%20South%20Africa" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+        <p class="visit-note">Bring your vehicle details, or the old part, so we can help you find the right spare.</p>
       </div>
-      <div class="map"><iframe title="Map of the registered business address" loading="lazy" src="https://maps.google.com/maps?q=8148%20Dubula%20Drive%2C%20Sharpeville%2C%20Vereeniging%2C%20Gauteng%2C%201928%2C%20South%20Africa&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed" referrerpolicy="no-referrer"></iframe><p>Registered business address · map pin subject to Google Maps accuracy</p></div>
-    </section>
-    <section class="how reveal">
-      <p class="eyebrow">HOW TO ORDER</p>
-      <h2>The right part, first time.</h2>
-      <ol class="steps">
-        <li><h3>Tell us your vehicle</h3><p>Make, model, year and engine size. The VIN on your licence disc helps us match parts exactly.</p></li>
-        <li><h3>Tell us the part</h3><p>Describe what you need, or bring the old part with you so we can compare.</p></li>
-        <li><h3>Collect and get going</h3><p>We help you find the right part for your vehicle, so you can get back on the road.</p></li>
-      </ol>
+      <figure class="visit-map">
+        <iframe title="Map of Buffalo Automotive Emporium, 8148 Dubula Drive, Sharpeville" loading="lazy" src="https://maps.google.com/maps?q=8148%20Dubula%20Drive%2C%20Sharpeville%2C%20Vereeniging%2C%20Gauteng%2C%201928%2C%20South%20Africa&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" referrerpolicy="no-referrer"></iframe>
+        <figcaption>Map pin subject to Google Maps accuracy</figcaption>
+      </figure>
     </section>
   </main>
   <footer class="site-footer">
