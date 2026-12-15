@@ -12,7 +12,6 @@ export default defineConfig({
         parts: page('parts.html'),
         story: page('story.html'),
         contact: page('contact.html'),
-        credits: page('credits.html'),
       },
     },
   },

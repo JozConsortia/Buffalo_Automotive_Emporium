@@ -49,10 +49,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
 }
 
-for (const el of document.querySelectorAll('[data-year]')) {
-  el.textContent = String(new Date().getFullYear())
-}
-
 // Parts page: open a card in a larger view so the photo and text are easy to read.
 const cards = document.querySelectorAll<HTMLElement>('article.cat')
 
