@@ -1,11 +1,11 @@
 // Business contact details, used by the Contact page and the "Request a part" form.
 // Fill these in and every WhatsApp, call and email button on the site comes to life.
 // Leave a value empty ('') and its buttons show "coming soon" instead.
+const businessNumber = '084 786 9743'
+
 export const CONTACT = {
-  // WhatsApp number, written as you'd dial it locally, e.g. '082 123 4567'
-  whatsapp: '',
-  // Cell number, written as you want it shown, e.g. '082 123 4567'
-  cell: '',
+  whatsapp: businessNumber,
+  cell: businessNumber,
   // Email address, e.g. 'sales@example.co.za'
   email: '',
 }

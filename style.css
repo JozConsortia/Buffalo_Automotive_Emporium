@@ -370,6 +370,7 @@ main section.reach {
   gap: clamp(12px, 1.5vw, 26px);
 }
 .reach-card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: clamp(12px, 1.4vw, 24px);
@@ -435,6 +436,11 @@ main section.reach {
   text-underline-offset: 3px;
 }
 .reach-btn:not([href]) { display: none; }
+.reach-btn[href]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
 
 main section.request {
   display: grid;
