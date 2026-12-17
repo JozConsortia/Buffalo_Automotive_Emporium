@@ -133,6 +133,7 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-link]')) 
     link.classList.add('is-pending')
     link.setAttribute('aria-disabled', 'true')
     link.title = 'Coming soon'
+    if (link.classList.contains('reach-btn')) link.textContent = 'Coming soon'
   }
 }
 

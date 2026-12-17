@@ -297,9 +297,6 @@ main section.how{background:#fff}
 .is-pending:hover{transform:none}
 
 .contact-page {
-  --blue: #2165a1;
-  --red: #c8102e;
-  --red-dark: #9e1028;
   --ice: #eaf4ff;
   --contact-line: #9bc6ed;
   background: #fff;
@@ -308,17 +305,13 @@ main section.how{background:#fff}
   position: sticky;
   top: 0;
   z-index: 30;
-  background: #203146;
+  background: #0b1f38;
   color: #fff;
 }
 .contact-header nav { padding-block: 14px; }
 .contact-header .brand img {
   width: clamp(52px, 5vw, 72px);
   box-shadow: 0 0 0 3px #ffffff24;
-}
-.contact-header #links .nav-cta { border-radius: 8px; }
-.contact-page .site-footer {
-  --red: #d32f2f;
 }
 
 main section.reach {
@@ -335,7 +328,7 @@ main section.reach {
   margin-bottom: clamp(24px, 4vw, 60px);
 }
 .contact-copy::before {
-  content: '';
+  content: none;
   display: block;
   width: clamp(54px, 9vw, 130px);
   height: 6px;
@@ -348,7 +341,8 @@ main section.reach {
   line-height: 1.02;
   letter-spacing: -.06em;
 }
-.contact-copy h1 span { color: var(--blue); }
+.contact-copy .eyebrow { margin: 0 0 14px; }
+.contact-copy h1 em { color: var(--blue); }
 .contact-copy p {
   margin: 18px 0 0;
   font-size: clamp(18px, 2.65vw, 42px);
@@ -593,3 +587,107 @@ main section.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:0;paddi
 @media(max-width:560px){.glance div{padding:26px 16px}}
 .about-text .eyebrow{color:var(--red)}
 .page-hero{z-index:30}
+
+/* Contact cards: icon-led tiles, no numbers on show (the buttons still dial / open WhatsApp). */
+.reach-card {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: clamp(24px, 2.6vw, 40px) clamp(18px, 2vw, 30px);
+  text-align: center;
+  border-top: 4px solid var(--accent, var(--blue));
+  box-shadow: 0 6px 18px #0f2a4a0d;
+  --accent: var(--blue);
+}
+.reach-wa { --accent: #1faa53; }
+.reach-mail { --accent: var(--red); }
+.reach-icon {
+  width: clamp(64px, 6vw, 84px);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.reach-wa .reach-icon { color: #fff; }
+.reach-icon svg { width: 50%; }
+.reach-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+}
+.reach-details h2 { font-size: clamp(22px, 2.2vw, 34px); }
+.reach-value {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+.reach-btn,
+.reach-btn:not([href]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+.reach-btn span { transition: transform 200ms ease-out; }
+.reach-card:is(:hover, :focus-within) .reach-btn[href] span { transform: translateX(4px); }
+.reach-btn.is-pending {
+  background: #eef1f5;
+  color: var(--muted);
+  cursor: default;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reach-card:is(:hover, :focus-within) {
+    border-color: var(--accent);
+    border-top-color: var(--accent);
+  }
+  .reach-card:is(:hover, :focus-within) .reach-icon {
+    background-color: var(--accent);
+  }
+}
+/* Contact card buttons use the same square, uppercase style as every other button on the site. */
+.reach-btn,
+.reach-btn:not([href]) {
+  border-radius: 0;
+  padding: 12px 22px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Contact card buttons use the same square, uppercase style as every other button on the site. */
+.reach-btn,
+.reach-btn:not([href]) {
+  border-radius: 0;
+  padding: 12px 22px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+/* Contact page labels and accent words match the rest of the site. */
+.contact-copy p.eyebrow {
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.6;
+  letter-spacing: .24em;
+}
+.contact-copy h1 em,
+.visit h2 em {
+  color: var(--blue);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+.visit-actions .btn {
+  border-radius: 0;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
