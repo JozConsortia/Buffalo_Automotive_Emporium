@@ -5,17 +5,29 @@ const links = document.querySelector<HTMLElement>('#links')
 const scene = document.querySelector<HTMLElement>('.scene')
 
 if (menu && links) {
-  menu.addEventListener('click', () => {
-    const open = links.classList.toggle('open')
+  const setMenu = (open: boolean) => {
+    links.classList.toggle('open', open)
     menu.setAttribute('aria-expanded', String(open))
-  })
+    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+  }
+
+  menu.addEventListener('click', () => setMenu(!links.classList.contains('open')))
 
   for (const link of links.querySelectorAll('a')) {
-    link.addEventListener('click', () => {
-      links.classList.remove('open')
-      menu.setAttribute('aria-expanded', 'false')
-    })
+    link.addEventListener('click', () => setMenu(false))
   }
+
+  // Close the menu with Esc or a tap anywhere outside it.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && links.classList.contains('open')) {
+      setMenu(false)
+      menu.focus()
+    }
+  })
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node
+    if (links.classList.contains('open') && !links.contains(target) && !menu.contains(target)) setMenu(false)
+  })
 }
 
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -62,7 +74,7 @@ if (cards.length) {
     <button class="pd-close" type="button" aria-label="Close">✕</button>
     <img alt="">
     <div class="pd-body"><span></span><h3 id="part-dialog-title"></h3><p></p>
-      <div class="pd-actions"><a class="btn pd-ask" href="contact.html#request">Ask about this part</a></div>
+      <div class="pd-actions"><a class="btn pd-ask" href="/contact#request">Ask about this part</a></div>
     </div>`
   document.body.append(dialog)
 
@@ -79,7 +91,7 @@ if (cards.length) {
     num.textContent = card.querySelector('span')?.textContent ?? ''
     title.textContent = card.querySelector('h3')?.textContent ?? ''
     text.textContent = card.querySelector('p')?.textContent ?? ''
-    ask.href = `contact.html?part=${encodeURIComponent(title.textContent ?? '')}#request`
+    ask.href = `/contact?part=${encodeURIComponent(title.textContent ?? '')}#request`
     document.body.style.overflow = 'hidden'
     dialog.showModal()
   }
@@ -201,7 +213,7 @@ if (search) {
     }
     empty.hidden = shown > 0
     emptyTerm.textContent = query
-    emptyLink.href = `contact.html?part=${encodeURIComponent(query)}#request`
+    emptyLink.href = `/contact?part=${encodeURIComponent(query)}#request`
   })
 }
 

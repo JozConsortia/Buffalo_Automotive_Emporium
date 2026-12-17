@@ -691,3 +691,88 @@ main section.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:0;paddi
   letter-spacing: .1em;
   text-transform: uppercase;
 }
+
+/* ---------- Every device: one menu breakpoint for all pages ---------- */
+/* Tablets and phones turned sideways get the Menu button, so the links never squash or wrap. */
+@media (max-width: 1000px) {
+  .menu,
+  .contact-header .menu {
+    display: block;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid #ffffff55;
+    background: rgba(11, 31, 56, .6);
+    color: #fff;
+    cursor: pointer;
+  }
+  #links,
+  .contact-header #links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 5vw;
+    z-index: 50;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    min-width: 220px;
+    padding: 14px;
+    background: #0b1f38;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+  }
+  #links.open,
+  .contact-header #links.open { display: flex; }
+  #links a { padding: 10px 8px; white-space: nowrap; }
+  #links a[aria-current=page] { border-bottom: 0; box-shadow: inset 3px 0 0 var(--red); padding-left: 14px; }
+  #links .nav-cta { margin-top: 6px; text-align: center; }
+}
+
+/* Comfortable tap size for the inline "See what we sell" link. */
+.text-link { display: inline-block; padding-block: 10px; }
+
+/* Phones turned sideways (short, wide screens): smaller logo, wordmark moves right, headline compact. */
+@media (max-height: 500px) and (orientation: landscape) {
+  nav { padding-top: 10px; padding-bottom: 10px; }
+  .brand img, .home .brand img { width: 56px; }
+  .home .word { top: 17%; left: auto; right: 4vw; width: auto; font-size: min(13vw, 25svh); text-align: right; }
+  .home .hero-copy { bottom: 8%; }
+  .home .hero-copy h1 { font-size: clamp(30px, 10svh, 46px); }
+  .home .hero-copy p { margin-top: 8px; font-size: 16px; }
+  .home .hero-actions { margin-top: 14px; }
+  .home .hero-actions .btn { padding: 10px 18px; }
+}
+
+/* Menu button: three-line icon that turns into an X when the menu is open. */
+@media (max-width: 1000px) {
+  .menu,
+  .contact-header .menu {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid #ffffff40;
+    border-radius: 10px;
+    background: rgba(11, 31, 56, .55);
+    backdrop-filter: blur(6px);
+  }
+  .menu:hover { background: rgba(11, 31, 56, .8); border-color: #ffffff80; }
+}
+.bars { position: relative; display: block; width: 22px; height: 16px; }
+.bars span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 250ms ease, opacity 200ms ease, top 250ms ease;
+}
+.bars span:nth-child(1) { top: 0; }
+.bars span:nth-child(2) { top: 7px; width: 70%; left: auto; right: 0; }
+.bars span:nth-child(3) { top: 14px; }
+.menu[aria-expanded="true"] .bars span:nth-child(1) { top: 7px; transform: rotate(45deg); }
+.menu[aria-expanded="true"] .bars span:nth-child(2) { opacity: 0; transform: translateX(6px); }
+.menu[aria-expanded="true"] .bars span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .bars span { transition: none; } }
