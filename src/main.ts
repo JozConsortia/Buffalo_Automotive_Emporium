@@ -63,6 +63,51 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
 }
 
+// Home page: full-screen photo slideshow. Each step bar fills while its photo shows;
+// when it is full the next photo fades in. Pointing at or using the steps pauses it.
+const steps = document.querySelector<HTMLElement>('.hero-steps')
+const backdrops = [...document.querySelectorAll<HTMLImageElement>('.bg-slides img')]
+
+if (steps && backdrops.length) {
+  const buttons = [...steps.querySelectorAll<HTMLButtonElement>('button')]
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let current = 0
+
+  const go = (index: number) => {
+    current = (index + backdrops.length) % backdrops.length
+    backdrops.forEach((image, i) => image.classList.toggle('is-active', i === current))
+    buttons.forEach((button, i) => {
+      button.classList.toggle('is-done', i < current)
+      if (i === current) button.setAttribute('aria-current', 'true')
+      else button.removeAttribute('aria-current')
+      // Restart the fill animation on the newly active bar.
+      const bar = button.querySelector<HTMLElement>('.step-bar i')
+      if (bar && i === current) {
+        bar.style.animation = 'none'
+        void bar.offsetWidth
+        bar.style.animation = ''
+      }
+    })
+  }
+
+  buttons.forEach((button, i) => {
+    button.addEventListener('click', () => go(i))
+    button.querySelector('.step-bar i')?.addEventListener('animationend', () => {
+      if (!reduceMotion && i === current) go(current + 1)
+    })
+  })
+
+  const pause = (value: boolean) => steps.classList.toggle('is-paused', value)
+  steps.addEventListener('mouseenter', () => pause(true))
+  steps.addEventListener('mouseleave', () => pause(false))
+  steps.addEventListener('focusin', () => pause(true))
+  steps.addEventListener('focusout', (event) => {
+    if (!steps.contains(event.relatedTarget as Node | null)) pause(false)
+  })
+
+  go(0)
+}
+
 // Parts page: open a card in a larger view so the photo and text are easy to read.
 const cards = document.querySelectorAll<HTMLElement>('article.cat')
 

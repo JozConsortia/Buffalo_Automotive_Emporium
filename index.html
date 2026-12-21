@@ -12,7 +12,7 @@
 </head>
 <body class="home">
   <header class="hero" id="home">
-    <div class="scene"><div class="landscape"></div><div class="word" aria-hidden="true">BUFFALO</div><div class="foreground"></div><div class="shade"></div></div>
+    <div class="scene"><div class="bg-slides" aria-hidden="true"><img src="assets/hero/brakes.webp" alt="" class="is-active" width="1920" height="1200"><img src="assets/hero/engine.webp" alt="" width="1920" height="1200"><img src="assets/hero/lighting.webp" alt="" width="1920" height="1200"><img src="assets/hero/electrical.webp" alt="" width="1920" height="1200"></div><div class="word" aria-hidden="true">BUFFALO</div><div class="shade"></div></div>
     <nav>
       <a class="brand" href="/"><img src="assets/logo.webp" alt="Buffalo logo"><span>BUFFALO<small>AUTOMOTIVE EMPORIUM</small></span></a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
@@ -20,9 +20,47 @@
     </nav>
     <div class="hero-copy">
       <h1>Made for<br>the road.</h1>
-      <p>Motor spares and service kits for all cars.</p>
+      <p>Motor spares and service kits for all cars, every make and model.</p>
       <div class="hero-actions"><a class="btn" href="/parts">Browse parts</a><a class="btn ghost" href="/contact#request">Request a part</a></div>
     </div>
+    <div class="hero-steps" aria-label="Featured parts">
+        <button type="button" data-slide="0" aria-current="true"><span class="step-bar"><i></i></span><span class="step-name"><b>01</b> Brakes</span></button>
+        <button type="button" data-slide="1"><span class="step-bar"><i></i></span><span class="step-name"><b>02</b> Engine</span></button>
+        <button type="button" data-slide="2"><span class="step-bar"><i></i></span><span class="step-name"><b>03</b> Lighting</span></button>
+        <button type="button" data-slide="3"><span class="step-bar"><i></i></span><span class="step-name"><b>04</b> Batteries</span></button>
+    </div>
+    <section class="parts-rail" aria-label="Parts we stock">
+      <div class="rail-track">
+        <div class="rail-set">
+        <a class="rail-tile" href="/parts#service-kits"><img src="assets/parts/service-kits.webp" alt="" width="900" height="540" loading="lazy"><span>Service kits</span></a>
+        <a class="rail-tile" href="/parts#engine"><img src="assets/parts/engine.webp" alt="" width="900" height="540" loading="lazy"><span>Engine parts</span></a>
+        <a class="rail-tile" href="/parts#brakes"><img src="assets/parts/brakes.webp" alt="" width="900" height="540" loading="lazy"><span>Brakes</span></a>
+        <a class="rail-tile" href="/parts#suspension"><img src="assets/parts/suspension.webp" alt="" width="900" height="540" loading="lazy"><span>Suspension & steering</span></a>
+        <a class="rail-tile" href="/parts#clutch"><img src="assets/parts/clutch.webp" alt="" width="900" height="540" loading="lazy"><span>Clutch & transmission</span></a>
+        <a class="rail-tile" href="/parts#cooling"><img src="assets/parts/cooling.webp" alt="" width="900" height="540" loading="lazy"><span>Cooling</span></a>
+        <a class="rail-tile" href="/parts#electrical"><img src="assets/parts/electrical.webp" alt="" width="900" height="540" loading="lazy"><span>Electrical & ignition</span></a>
+        <a class="rail-tile" href="/parts#fluids"><img src="assets/parts/fluids.webp" alt="" width="900" height="540" loading="lazy"><span>Oils & fluids</span></a>
+        <a class="rail-tile" href="/parts#fuel"><img src="assets/parts/fuel.webp" alt="" width="900" height="540" loading="lazy"><span>Fuel system</span></a>
+        <a class="rail-tile" href="/parts#exhaust"><img src="assets/parts/exhaust.webp" alt="" width="900" height="540" loading="lazy"><span>Exhaust</span></a>
+        <a class="rail-tile" href="/parts#lighting"><img src="assets/parts/lighting.webp" alt="" width="900" height="540" loading="lazy"><span>Lighting</span></a>
+        <a class="rail-tile" href="/parts#body"><img src="assets/parts/body.webp" alt="" width="900" height="540" loading="lazy"><span>Body & accessories</span></a>
+        </div>
+        <div class="rail-set" aria-hidden="true">
+        <a class="rail-tile" href="/parts#service-kits" tabindex="-1"><img src="assets/parts/service-kits.webp" alt="" width="900" height="540" loading="lazy"><span>Service kits</span></a>
+        <a class="rail-tile" href="/parts#engine" tabindex="-1"><img src="assets/parts/engine.webp" alt="" width="900" height="540" loading="lazy"><span>Engine parts</span></a>
+        <a class="rail-tile" href="/parts#brakes" tabindex="-1"><img src="assets/parts/brakes.webp" alt="" width="900" height="540" loading="lazy"><span>Brakes</span></a>
+        <a class="rail-tile" href="/parts#suspension" tabindex="-1"><img src="assets/parts/suspension.webp" alt="" width="900" height="540" loading="lazy"><span>Suspension & steering</span></a>
+        <a class="rail-tile" href="/parts#clutch" tabindex="-1"><img src="assets/parts/clutch.webp" alt="" width="900" height="540" loading="lazy"><span>Clutch & transmission</span></a>
+        <a class="rail-tile" href="/parts#cooling" tabindex="-1"><img src="assets/parts/cooling.webp" alt="" width="900" height="540" loading="lazy"><span>Cooling</span></a>
+        <a class="rail-tile" href="/parts#electrical" tabindex="-1"><img src="assets/parts/electrical.webp" alt="" width="900" height="540" loading="lazy"><span>Electrical & ignition</span></a>
+        <a class="rail-tile" href="/parts#fluids" tabindex="-1"><img src="assets/parts/fluids.webp" alt="" width="900" height="540" loading="lazy"><span>Oils & fluids</span></a>
+        <a class="rail-tile" href="/parts#fuel" tabindex="-1"><img src="assets/parts/fuel.webp" alt="" width="900" height="540" loading="lazy"><span>Fuel system</span></a>
+        <a class="rail-tile" href="/parts#exhaust" tabindex="-1"><img src="assets/parts/exhaust.webp" alt="" width="900" height="540" loading="lazy"><span>Exhaust</span></a>
+        <a class="rail-tile" href="/parts#lighting" tabindex="-1"><img src="assets/parts/lighting.webp" alt="" width="900" height="540" loading="lazy"><span>Lighting</span></a>
+        <a class="rail-tile" href="/parts#body" tabindex="-1"><img src="assets/parts/body.webp" alt="" width="900" height="540" loading="lazy"><span>Body & accessories</span></a>
+        </div>
+      </div>
+    </section>
   </header>
 </body>
 </html>
