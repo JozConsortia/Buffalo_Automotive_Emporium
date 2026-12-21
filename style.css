@@ -933,7 +933,7 @@ main section.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:0;paddi
 }
 
 /* ---------- Inner pages: photo headers that match the home page ---------- */
-.hero-parts .landscape { background-image: url('assets/hero/parts.webp'); }
+.hero-parts .landscape { background-image: url('assets/hero/engine.webp'); }
 .hero-story .landscape { background-image: url('assets/hero/story.webp'); }
 .hero-contact .landscape { background-image: url('assets/hero/contact.webp'); }
 .hero-parts .landscape, .hero-story .landscape, .hero-contact .landscape { animation: bg-zoom 7s ease-out both; }
