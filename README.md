@@ -33,23 +33,26 @@ Each page stands on its own and has its own content, with nothing repeated acros
 
 | Page | Address | File | What it shows |
 |---|---|---|---|
-| **Home** | [`/`](https://www.bautomotive.co.za) | `index.html` | A single full-screen welcome with the "BUFFALO" wordmark and the **Browse parts** and **Request a part** buttons. It **never scrolls**, on any device. |
-| **Parts** | [`/parts`](https://www.bautomotive.co.za/parts) | `parts.html` | Live search, 12 part categories with photos (tap a card to see it larger), the car makes supplied and a "Can't find your part?" banner. |
-| **Our story** | [`/story`](https://www.bautomotive.co.za/story) | `story.html` | The company background (established 2016), key facts, and what *Power. Performance. Trust.* means. |
-| **Contact** | [`/contact`](https://www.bautomotive.co.za/contact) | `contact.html` | WhatsApp, call and email cards, a **Request a part** form that writes the WhatsApp message or email for you, and the address with directions and a map. |
+| **Home** | [`/`](https://www.bautomotive.co.za) | `index.html` | A single full-screen welcome: a photo slideshow (Brakes, Engine, Lighting, Batteries) behind the "BUFFALO" wordmark, the **Browse parts** and **Request a part** buttons, and a moving strip of all 12 part categories. It **never scrolls**, on any device. |
+| **Parts** | [`/parts`](https://www.bautomotive.co.za/parts) | `parts.html` | A photo header, live search, 12 part categories with photos (tap a card to see it larger), the car makes supplied and a "Can't find your part?" banner. |
+| **Our story** | [`/story`](https://www.bautomotive.co.za/story) | `story.html` | A photo header, the company background (established 2016), key facts, and what *Power. Performance. Trust.* means. |
+| **Contact** | [`/contact`](https://www.bautomotive.co.za/contact) | `contact.html` | A photo header, WhatsApp, call and email cards, a **Request a part** form that writes the WhatsApp message or email for you, and the address with directions and a map. |
 
 ## Features
 
 - **Clean addresses:** `/parts`, not `/parts.html`. Old `.html` links still work and redirect automatically. See [Deployment and domain](#deployment-and-domain).
 - **Works on every screen size,** from small phones (320 px) to 2560 px monitors, including phones turned sideways. Below 1000 px the menu becomes a three-line button that turns into an ✕ when opened.
+- **Home slideshow:** four full-screen photos fade from one to the next. Red bars along the bottom fill up to show which photo is on and how long until the next. Click a bar to jump to that photo; pointing at the bars pauses the slideshow.
+- **Moving parts strip:** a row of all 12 part categories scrolls slowly across the bottom of Home. Each tile opens that category on the Parts page.
+- **Photo headers:** Parts, Our story and Contact each open with a full-width photo under the same navy tint, with a red accent bar above the heading.
 - **Larger view for part cards:** click or tap a card, or press Enter, to see the photo and text bigger. Close it with ✕, by clicking the background or by pressing Esc. It also has an "Ask about this part" button that fills in the request form.
 - **Part search:** filters the categories as you type, and understands plurals and common alternative words ("battery", "shocks", "oil"…). If nothing matches, it offers to send the search as a part request.
-- **Contact without showing the numbers:** the WhatsApp and Call buttons work, but the numbers aren't printed on the page.
+- **Contact without showing the numbers:** the WhatsApp and Call buttons work, but the numbers aren't printed on the page. The email address, **info@bautomotive.co.za**, is shown on the Email card.
 - **Request a part form:** collects the name, vehicle, year, engine/VIN and part, then opens WhatsApp or email with a ready-written message.
 - **Floating "Contact us" button** on Parts and Our story.
 - **Sticky menu** on inner pages once you scroll past the banner.
 - **Consistent design:** every page uses the same brand red, blue and navy, the same red labels, the same blue italic accent words and the same square buttons.
-- **Accessibility:** proper HTML elements, alt text on every image, visible keyboard focus, menus that close with Esc, and respect for `prefers-reduced-motion`.
+- **Accessibility:** proper HTML elements, alt text on every image, visible keyboard focus, menus that close with Esc, and respect for `prefers-reduced-motion` (the slideshow and the moving strip stand still for people who turn motion off).
 - **SEO basics:** every page has its own `<title>` and meta description.
 
 ## Tech stack
@@ -95,22 +98,29 @@ Open **http://localhost:5173/**. The page reloads automatically when you save a 
 
 ```
 .
-├── index.html            Home (single screen, no scrolling)
+├── index.html            Home (single screen, no scrolling): slideshow and parts strip
 ├── parts.html            Parts catalogue, search and car makes
 ├── story.html            Our story
 ├── contact.html          Contact cards, request form, address and map
 ├── style.css             All styles
 ├── src/
-│   ├── main.ts           Menu, scroll effects, larger part view, search, contact buttons, request form
+│   ├── main.ts           Menu, scroll effects, home slideshow, larger part view, search, contact buttons, request form
 │   └── contact.ts        WhatsApp, cell and email settings
 ├── assets/
-│   ├── logo.webp         Company logo
-│   ├── road.webp         Hero background (mountain road)
-│   ├── foreground.webp   Hero car that sits in front of the wordmark
-│   ├── contact-gear.webp Contact page header image
-│   ├── service.webp      Spare photo (not used at the moment)
-│   ├── parts.webp        Spare photo (not used at the moment)
-│   └── parts/            One photo per part category
+│   ├── logo.webp         Company logo (also the browser tab icon)
+│   ├── hero/             Large photos for the Home slideshow and the page headers
+│   │   ├── brakes.webp       Home slideshow 1
+│   │   ├── engine.webp       Home slideshow 2, and the Parts page header
+│   │   ├── lighting.webp     Home slideshow 3
+│   │   ├── electrical.webp   Home slideshow 4 (Batteries)
+│   │   ├── story.webp        Our story header
+│   │   └── contact.webp      Contact header
+│   ├── parts/            One photo per part category (Parts page and the Home strip)
+│   ├── road.webp         Old Home background (no longer shown)
+│   ├── foreground.webp   Old Home foreground car (no longer shown)
+│   ├── contact-gear.webp Old Contact header (no longer used)
+│   ├── service.webp      Spare photo (not used)
+│   └── parts.webp        Spare photo (not used)
 ├── vercel.json           Clean addresses on Vercel
 ├── vite.config.ts        Lists every page so the build includes all of them
 ├── tsconfig.json
@@ -183,6 +193,14 @@ In `parts.html`, each category is an `<article class="cat">` inside `.cat-grid`:
 - Photos should be **5:3 landscape**. 900 × 540 px in WebP format works well.
 - The larger view and the search pick up new cards automatically, so no code changes are needed.
 - See [Photo licences](#photo-licences) before adding a photo.
+
+### Home slideshow and header photos
+
+- **Slideshow photos** are the `<img>` tags inside `.bg-slides` in `index.html`. Each photo has a matching button in `.hero-steps` with its name (Brakes, Engine…). Keep the photos and buttons in the same order and the same number. The script works out the rest.
+- **The moving strip** is the `.parts-rail` section in `index.html`. It holds the 12 tiles **twice** (the second copy makes the loop seamless), so add, remove or rename a tile in both copies.
+- **Page header photos** are set near the end of `style.css`, under *Inner pages: photo headers*, for example `.hero-parts .landscape { background-image: url('assets/hero/engine.webp'); }`.
+- Header and slideshow photos should be large landscape images, about **1920 × 1200 px** in WebP format.
+- **The business sells parts, not tools.** Only use photos of car parts or cars. Leave out photos of spanners, drills, tool kits and similar.
 
 ### Colours
 
@@ -264,6 +282,8 @@ Before pushing a change to the layout:
 - [ ] The three-line menu opens and closes on a phone and on a tablet (768 px)
 - [ ] Every menu link opens the right page
 - [ ] The WhatsApp and Call buttons on Contact open WhatsApp or the dialler
+- [ ] The Email button and the form's **Send by email** open an email to info@bautomotive.co.za
+- [ ] The Home slideshow moves on to the next photo and the parts strip scrolls
 
 Preview phone and tablet sizes in your browser with **F12 → Ctrl+Shift+M**.
 
@@ -281,7 +301,7 @@ Preview phone and tablet sizes in your browser with **F12 → Ctrl+Shift+M**.
 
 The part photos in `assets/parts/` are **CC0 or public domain** images from Wikimedia Commons, Flickr, rawpixel and WordPress Photos. Businesses can use them **without crediting the photographer**, which is why the site has no credits page.
 
-When you replace a photo, only use one the business owns or one with a no-credit licence such as CC0. Otherwise the site would need a credits page again.
+The same rule applies to the header and slideshow photos in `assets/hero/`. When you replace a photo, only use one the business owns or one with a no-credit licence such as CC0. Otherwise the site would need a credits page again.
 
 The logo and brand name belong to Buffalo Business Enterprise (Pty) Ltd.
 
