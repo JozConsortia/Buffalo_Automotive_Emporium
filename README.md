@@ -129,13 +129,13 @@ const businessNumber = '0xx xxx xxxx'
 export const CONTACT = {
   whatsapp: businessNumber,
   cell: businessNumber,
-  email: '', // e.g. 'sales@example.co.za'
+  email: 'info@bautomotive.co.za',
 }
 ```
 
 - Write numbers the way you'd dial them locally. The site converts them to +27 for WhatsApp and phone links.
 - An empty value (`''`) shows its button as **Coming soon**.
-- **Adding the email:** put the address in `email` and push. The Email card's button changes to **Send an email**, and the form's **Send by email** button starts working.
+- **Email:** the site uses **info@bautomotive.co.za**. It is shown on the Contact page's Email card, and the **Send an email** and **Send by email** buttons write to it. To change it, edit `email` and push.
 
 ### Links between pages
 
@@ -290,6 +290,7 @@ The logo and brand name belong to Buffalo Business Enterprise (Pty) Ltd.
 **Buffalo Automotive Emporium**
 Buffalo Business Enterprise (Pty) Ltd · Established 2016
 8148 Dubula Drive, Sharpeville, Vereeniging, Gauteng, 1928, South Africa
+✉️ [info@bautomotive.co.za](mailto:info@bautomotive.co.za)
 🌐 [www.bautomotive.co.za](https://www.bautomotive.co.za)
 
 ---

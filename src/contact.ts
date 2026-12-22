@@ -6,8 +6,7 @@ const businessNumber = '084 786 9743'
 export const CONTACT = {
   whatsapp: businessNumber,
   cell: businessNumber,
-  // Email address, e.g. 'sales@example.co.za'
-  email: '',
+  email: 'info@bautomotive.co.za',
 }
 
 // '082 123 4567' -> '27821234567' (South African local number to international digits)
